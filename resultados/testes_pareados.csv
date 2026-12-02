@@ -1,0 +1,4 @@
+Comparação,Δ F1 médio,p-valor (Wilcoxon)
+Regressão Logística vs SVM (RBF),-0.0293,0.084
+Regressão Logística vs Random Forest,0.0117,1.0
+SVM (RBF) vs Random Forest,0.041,0.0059

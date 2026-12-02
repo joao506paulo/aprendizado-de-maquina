@@ -1,0 +1,4 @@
+Modelo,F1-macro (média±dp folds),F1-macro (predições agregadas),Acurácia (média±dp folds)
+Regressão Logística,0.508 ± 0.072,0.536,0.591 ± 0.053
+SVM (RBF),0.537 ± 0.075,0.573,0.592 ± 0.044
+Random Forest,0.496 ± 0.083,0.53,0.584 ± 0.049

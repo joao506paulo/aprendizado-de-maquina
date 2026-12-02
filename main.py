@@ -13,13 +13,13 @@ from modelos import (RegLogMultinomial, SVM, RandomForest,
 # ------------------------------ CONFIGURÁVEL ------------------------------
 CAMINHO_CSV = "yeast.csv"
 PASTA_SAIDA = "resultados"
-USAR_REFERENCIA = True   # True: usa scikit-learn (para testar o pipeline). False: usa as SUAS classes
+USAR_REFERENCIA = False  # True: usa scikit-learn (para testar o pipeline). False: usa as SUAS classes
 N_FOLDS = 10
 SEED = 42
 N_JOBS = 1               # use -1 para paralelizar a busca de hiperpar√¢metros
 MOSTRAR_GRAFICOS = False # True: abre as figuras na tela além de salvar
 
-# Grades de hiperpar√¢metros (vazia = sem busca). Chaves = nomes dos argumentos do __init__.
+# Grades de hiperparâmetros (vazia = sem busca). Chaves = nomes dos argumentos do __init__.
 GRADES = {
     "Regressão Logística": {},
     "SVM (RBF)": {"C": [0.1, 1, 10, 100], "gamma": [0.01, 0.1, 1]},
@@ -66,7 +66,7 @@ def main():
     av.grafico_metricas_por_classe(por_classe, classes, PASTA_SAIDA, MOSTRAR_GRAFICOS)
     av.grafico_f1_folds(resultados, PASTA_SAIDA, MOSTRAR_GRAFICOS)
 
-    # Inspe√ß√£o da Random Forest em todos os dados (OOB, import√¢ncia de vari√°veis)
+    # Inspe√ß√£o da Random Forest em todos os dados (OOB, importância de variáveis)
     escolhido = av.hiperparametro_mais_escolhido(resultados["Random Forest"]["params"])
     rf = av.ajustar_final(construir_modelos()["Random Forest"], escolhido, X, y)
     clf = rf.named_steps["clf"]
